@@ -152,7 +152,7 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.repository == 'drakkan/sftpgo' && github.event_name != 'pull_request' }}
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
@@ -160,7 +160,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.repository == 'drakkan/sftpgo' && github.event_name != 'pull_request' }}
 
       - name: Build and push
         uses: docker/build-push-action@v7
@@ -169,7 +169,7 @@ jobs:
           builder: ${{ steps.builder.outputs.name }}
           file: ./${{ steps.info.outputs.dockerfile }}
           platforms: linux/amd64,linux/arm64,linux/ppc64le,linux/arm/v7
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ github.repository == 'drakkan/sftpgo' && github.event_name != 'pull_request' }}
           tags: ${{ steps.info.outputs.tags }}
           build-args: |
             COMMIT_SHA=${{ steps.info.outputs.sha }}
